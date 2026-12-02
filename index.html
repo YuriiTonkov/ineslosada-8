@@ -783,6 +783,27 @@ section{padding-block:var(--band)}
 .fotogrid figcaption small{display:block;margin-top:3px;color:var(--muted);letter-spacing:.1em}
 @media (max-width:560px){.fotogrid .ancha{grid-column:span 1}}
 
+/* El bloque del saque: la cifra en grande y la comparativa de la conferencia debajo.
+   Reutiliza `.rows`, así que hereda el oro y el Anton de la isla sin declarar nada nuevo. */
+.logro{
+  margin-top:clamp(26px,4vw,46px);
+  display:grid;gap:clamp(20px,3vw,46px);
+  grid-template-columns:minmax(0,.85fr) minmax(0,2fr);align-items:center;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding-block:clamp(20px,3vw,36px);
+}
+.logro .cifra{display:flex;flex-direction:column;gap:12px}
+.logro .cifra b{
+  font-family:var(--font-display);font-weight:400;line-height:1;
+  font-size:clamp(4.5rem,10vw,8rem);color:var(--accent-hi);
+  /* Anton tiene el ascendente muy alto: con line-height por debajo de 1 se come la
+     cejilla de arriba. */
+}
+.logro .cifra p{margin:0;color:var(--paper);font-size:clamp(1rem,1.7vw,1.3rem);max-width:20ch}
+.logro .rows{border-top:0}
+.logro .rows li{padding:9px 0}
+@media (max-width:760px){.logro{grid-template-columns:minmax(0,1fr)}}
+
 /* ---------- LA PLACA DE ESPAÑA ----------
    Mismo mecanismo que `.isla-cu`, pero al revés. Allí se citaba el mundo de Colorado
    dentro del de Inés; aquí se le da la vuelta a la propia paleta de la página: la cal
@@ -1100,10 +1121,29 @@ html{-webkit-text-size-adjust:100%}
         <div class="tile"><b>25,0</b><small>Bloqueos</small></div>
       </div>
 
-      <p class="small" style="margin-top:18px">
-        De esos 41 aces sale un dato de la conferencia: Inés acabó segunda de la Big 12 en aces por
-        set, con 0,48 en la liga, solo por detrás de Natasha Casey (UCF, 0,67).
-      </p>
+      <div class="logro">
+        <div class="cifra">
+          <span class="eyebrow">Big 12 · juego de conferencia</span>
+          <b>2ª</b>
+          <p>mejor sacadora de la conferencia</p>
+        </div>
+        <div>
+          <ul class="rows">
+            <li><span class="date">01</span><span class="opp">Natasha Casey</span>
+              <span class="track"><i style="--w:100%"></i></span><span class="pts">0,67</span>
+              <span class="k">UCF</span></li>
+            <li class="top"><span class="date">02</span><span class="opp">Inés Losada</span>
+              <span class="track"><i style="--w:72%"></i></span><span class="pts">0,48</span>
+              <span class="k">Colorado</span></li>
+            <li><span class="date">03</span><span class="opp">Lauren Duncan</span>
+              <span class="track"><i style="--w:67%"></i></span><span class="pts">0,45</span>
+              <span class="k">West Virginia</span></li>
+          </ul>
+          <p class="small" style="margin-top:12px">
+            Aces por set en la liga. En el curso completo: 41 aces y 0,49 por set.
+          </p>
+        </div>
+      </div>
 
       <div class="chart">
         <h3>Puntos por partido</h3>
@@ -2281,6 +2321,14 @@ html{-webkit-text-size-adjust:100%}
     "37,5 puntos, 21 partidos, 65 sets y 20 aces en su primera temporada.":"37.5 points, 21 matches, 65 sets and 20 aces in her first season.",
 "De esos 41 aces sale un dato de la conferencia: Inés acabó segunda de la Big 12 en aces por set, con 0,48 en la liga, solo por detrás de Natasha Casey (UCF, 0,67).":
       "Those 41 aces come with a conference note: Inés finished second in the Big 12 in aces per set, at 0.48 in league play, behind only Natasha Casey (UCF, 0.67).",
+
+    "Big 12 · juego de conferencia":"Big 12 · conference play",
+    "2ª":"2nd",
+    "mejor sacadora de la conferencia":"best server in the conference",
+    "Aces por set en la liga. En el curso completo: 41 aces y 0,49 por set.":"Aces per set in conference play. For the full season: 41 aces and 0.49 per set.",
+    "0,67":"0.67",
+    "0,48":"0.48",
+    "0,45":"0.45",
     "Segunda mejor sacadora de la Big 12":"Second-best server in the Big 12",
     "0,48 aces por set en la liga, solo por detrás de Natasha Casey (UCF, 0,67).":
       "0.48 aces per set in conference play, behind only Natasha Casey (UCF, 0.67).",
